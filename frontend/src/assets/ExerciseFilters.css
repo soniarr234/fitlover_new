@@ -1,0 +1,86 @@
+/* src/assets/ExerciseFilters.css */
+.exercise-filters {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    color: black;
+    max-width: 300px;
+}
+.filter-button {
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    border: none;
+    background: #ffec10;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s ease;
+}
+.filter-button:hover {
+    background-color: #d6cb4a;
+    transform: scale(1.03);
+}
+.icon-filter{
+    margin-top: 4px;
+}
+.dropdown-options {
+    position: relative;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 10;
+}
+.musculo-wrapper {
+    position: relative;
+}
+.option-item {
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.option-item:hover {
+    background: #ffec10;
+}
+.option-item.selected {
+    background: #ffec10;
+    font-weight: bold;
+}
+.sub-options-hover {
+    overflow: hidden;
+    max-height: 0;
+    padding-left: 10px;
+    background: black;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    color: #ffec10;
+}
+.sub-options-hover.open {
+    max-height: 500px;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+.sub-options-hover.open .option-item:hover {
+    background-color: #ffec10;
+    color: black;
+}
+.selected-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+}
+.chip {
+    background: #ffec10;
+    padding: 0.3rem 0.6rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}

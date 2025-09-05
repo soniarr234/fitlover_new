@@ -1,0 +1,86 @@
+.Exercises-Page {
+  min-height: 100vh;
+  padding-top: 90px;
+  background: url('./images/background_pages.jpg') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+}
+.Exercises-Page h1 {
+  margin: 20px 0;
+  font-size: 2rem;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+.exercises-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0px 20px 20px 20px;
+  box-sizing: border-box;
+}
+.create-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    border-radius: 100%;
+    height: 50px;
+    width: 50px;
+    border: none;
+    background-color: #ffec10;
+    cursor: pointer;
+    font-size: 35px;
+    z-index: 2000;
+    padding-bottom: 3px;
+    transition: transform 0.2s ease;
+}
+.create-button:hover {
+    background-color: #d6cb4a;
+    transform: scale(1.03);
+}
+.letter-group {
+  width: 100%;
+}
+.letter-separator {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffec10;
+  margin: 0px 0 20px;
+}
+.letter-separator::before,
+.letter-separator::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: #ffec10;
+  margin: 0 10px;
+}
+.group-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.no-exercises {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #7d7d7d;
+    margin-top: 20px;
+}
+/*----------------------------------------------------------------------------------------------------------*/
+/*----------------------------------------------------------------------------------------------------------*/
+@media (max-width: 768px) {
+  .Exercises-Page h1 {
+    font-size: 1.5rem;
+  }
+  .exercise-card {
+    width: 100%;
+  }
+}
+

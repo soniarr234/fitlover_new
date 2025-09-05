@@ -1,0 +1,298 @@
+.exercise-card {
+  background: white;
+  color: black;
+  border-radius: 12px;
+  padding: 30px 20px;
+  width: 300px;
+  max-width: 90%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+.exercise-card .exercise-name{
+  background-color: #ffec10;
+  text-align: center;
+  border-radius: 5px;
+  padding: 5px;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+.exercise-card p, .notes {
+  margin-bottom: 10px;
+}
+.exercise-card img, .exercise-card video {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.notes ul{
+  list-style: none;
+}
+.container-btns-exercise{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.container-btns-exercise button{
+  flex: 1;
+  cursor: pointer;
+  padding: 5px;
+  border: none;
+  border-radius: 5px;
+  transition: transform 0.2s ease;
+  font-weight: 700;
+}
+.container-btns-exercise button:hover{
+  transform: scale(1.05);
+}
+.container-btns-exercise button:first-child{
+  background-color: #ffec10;
+}
+.container-btns-exercise button:nth-child(2) {
+  background-color: #fad590;
+}
+.btn-add-routine{
+  background-color: #ffec10;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  transition: transform 0.2s ease;
+  padding: 5px;
+  width: 100%;
+  box-sizing: border-box;
+  font-weight: 700;
+  margin-top: 10px;
+}
+.exercise-card button:hover{
+  transform: scale(1.05);
+}
+
+/*--------------------------------------POPUP DELETE EXERCISE----------------------------------------------*/
+.popup-overlay-delete-exercise{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000000e4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+.popup-box-delete-exercise{
+  background: #fff;
+  padding: 20px 10px;
+  border-radius: 8px;
+  text-align: center;
+  width: 300px;
+  color: #333837;
+}
+.popup-box-delete-exercise .container-button, .popup-box-edit-exercise .container-button{
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  transition: transform 0.2s ease;
+}
+.popup-box-delete-exercise .container-button button , .popup-box-edit-exercise .container-button button{
+  padding: 8px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 700;
+  flex: 1;
+  transition: transform 0.2s ease;
+}
+.popup-box-delete-exercise .container-button button:hover, .popup-box-edit-exercise .container-button button:hover{
+  transform: scale(1.05);
+}
+.popup-box-delete-exercise .container-button button:first-child, .popup-box-edit-exercise .container-button button:first-child{
+  background-color: #ffec10;
+}
+.popup-box-delete-exercise .container-button button:nth-child(2), .popup-box-edit-exercise .container-button button:nth-child(2){
+  background-color: gray;
+  color: #ffec10;
+}
+/*--------------------------------------POPUP EDIT EXERCISE----------------------------------------------*/
+.popup-overlay-edit {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000000e4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  overflow-y: auto;
+}
+.popup-box-edit-exercise {
+  background: #fff;
+  padding: 20px 20px 40px 20px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 300px;
+  /* Elimina max-height y overflow-y: auto */
+  color: #333837;
+}
+.popup-box-edit-exercise h3{
+  background-color: transparent;
+  text-align: center;
+}
+/* Inputs y textareas dentro del popup editar */
+.popup-box-edit-exercise input,
+.popup-box-edit-exercise textarea {
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+.popup-box-edit-exercise .field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.popup-box-edit-exercise .field-row input {
+  flex: 1;
+}
+.popup-box-edit-exercise .field-row button {
+  flex: 0;
+  padding: 4px 8px;
+  background: orange;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+/* Dropdown musculos y partes */
+.custom-multiselect {
+  position: relative;
+  margin-bottom: 1rem;
+}
+.multiselect-box {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 0.5rem;
+  cursor: pointer;
+  background: #fff;
+  margin-top: 6px;
+}
+.options-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: #fff;
+  max-height: 150px;
+  overflow-y: auto;
+  z-index: 10;
+  margin-bottom: 10px;
+}
+.option-item {
+  padding: 0.5rem;
+  cursor: pointer;
+}
+.option-item:hover {
+  background-color: #ffec10;
+}
+.option-item.selected {
+  background-color: #ffec10;
+}
+
+.multiselect-box {
+  position: relative;
+  cursor: pointer;
+  padding-right: 20px; /* espacio para la flecha */
+}
+
+.arrow {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: transform 0.2s;
+}
+
+.arrow.open {
+  transform: translateY(-50%) rotate(180deg); /* flecha arriba */
+}
+.btn-notes{
+  margin: 5px 0px 10px 0px;
+  background-color: #ffec10;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  transition: transform 0.2s ease;
+  padding: 5px;
+  width: 100%;
+  box-sizing: border-box;
+  font-weight: 500;
+  transition: transform 0.2s ease;
+}
+.btn-notes:hover{
+  transform: scale(1.05);
+}
+
+.new-series-inputs input{
+  margin: 10px 0px;
+  flex: 1;
+  width: 10px;
+  border-radius: 5px;
+  border: 1px solid black;
+  padding: 5px;
+}
+
+.new-series-inputs div{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.new-series-inputs div button{
+  flex: 1;
+  cursor: pointer;
+  padding: 5px;
+  border: none;
+  border-radius: 5px;
+  transition: transform 0.2s ease;
+  font-weight: 700;
+}
+.new-series-inputs div button:hover{
+  transform: scale(1.05);
+}
+
+.new-series-inputs div button:first-child{
+  background-color: #ffec10;
+}
+.new-series-inputs div button:nth-child(2) {
+  background-color: #fad590;
+}
+.series-list{
+  margin-top: 10px;
+}
+
+.series-list p{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.btn-delete-series{
+  background-color: #fad590;
+  border: none;
+  padding: 5px 7px;
+  font-weight: 700;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.container-series{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(30, 30, 30);
+  padding-bottom: 5px;
+}

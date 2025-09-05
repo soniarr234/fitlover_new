@@ -1,0 +1,91 @@
+/*PopupAlert.css*/
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.856);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+.popup-box {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.25);
+  max-width: 90%;
+  width: 300px;
+  height: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  animation: fadeIn 0.3s ease-in-out;
+  color: #465d64;
+}
+.popup-box h3 {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+}
+.popup-box p {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+.popup-box.error button, .popup-box.success button, .popup-box.info button{
+  padding: 5px;
+  background-color: orange;
+  color: #333;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 1rem;
+  margin-top: 20px;
+}
+.popup-box.error button:hover {
+  background-color: rgb(245, 194, 99);
+}
+
+.popup-box.success button{
+  background-color: rgb(154, 222, 53);
+}
+.popup-box.success button:hover {
+  background-color: greenyellow;
+}
+
+.popup-box.info button{
+  background-color: #ffec10;
+}
+.popup-box.info button:hover {
+  background-color: #d6cb4a;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.popup-box.success {
+  background-color: #191919;
+  color: rgb(154, 222, 53);
+}
+.popup-box.error {
+  background-color: #191919;
+  color: orange;
+}
+.popup-box.info {
+  background-color: #191919;
+  text-align: left;
+  color: #ffec10;
+}
+.popup-box.warning {
+  border-left: 6px solid #fbbf24;
+}

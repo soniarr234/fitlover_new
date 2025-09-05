@@ -1,0 +1,91 @@
+.routine-card {
+  display: inline-block;
+  margin: 10px;
+  cursor: pointer;
+}
+.card {
+  width: 230px;
+  border-radius: 20px;
+  background: #ffec10;
+  padding: 5px;
+  overflow: hidden;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 20px 0px;
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  color: black;
+}
+.card:hover {
+  transform: scale(1.05);
+}
+.card .top-section {
+  height: 150px;
+  width: 100%;
+  border-radius: 15px;
+  background-image: url('../assets/images/background_pages.jpg');
+  position: relative; /* Para que hijos absolute se posicionen respecto a este contenedor */
+}
+.title {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+  color: #ffec10;
+  font-weight: bold;
+  font-size: 22px;
+
+}
+.card .top-section .icons {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 90%;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.top-section button{
+    cursor: pointer;
+    background-color: transparent;
+    border: none;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.top-section button:hover{
+    transform: scale(1.15);
+}
+.card .bottom-section {
+  margin-top: 15px;
+  padding: 10px 5px;
+}
+
+.card .bottom-section .description {
+  display: block;
+  font-size: 15px;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.card .bottom-section .row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.card .bottom-section .row .item {
+  flex: 30%;
+  text-align: center;
+  padding: 5px;
+}
+
+.card .bottom-section .row .item .big-text {
+  font-size: 12px;
+  display: block;
+}
+
+.card .bottom-section .row .item .regular-text {
+  font-size: 9px;
+}
+
+.card .bottom-section .row .item:nth-child(2) {
+  border-left: 1px solid black;
+  border-right: 1px solid black;
+}

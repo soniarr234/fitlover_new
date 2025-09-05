@@ -1,0 +1,91 @@
+/*index.css*/
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: content-box;
+  font-family: "Quicksand", sans-serif;
+}
+
+:root {
+  --color-primary: #465d64;
+  --color-primary-light: #ffec10;
+  --color-primary-dark: #d6cb4a;
+  --color-error: orange;
+  --color-bg-light: #d6d5d5;
+  --color-bg-dark: #333;
+  --color-text-muted: #888;
+}
+/* Botones base */
+.btn {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  font-weight: 500;
+}
+.btn:hover {
+  background-color: var(--color-primary-dark);
+}
+/* Password toggle */
+.password-toggle-icon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  opacity: 0.8;
+  background: none;
+  border: none;
+  z-index: 2;
+  transition: opacity 0.2s ease;
+}
+.password-toggle-icon:hover {
+  opacity: 1;
+}
+/* Error mensajes */
+.error-msg {
+  color: var(--color-error);
+  font-size: 0.85rem;
+  transition: all 0.2s ease-in-out;
+  margin-top: 10px;
+}
+/* Inputs form*/
+.input {
+  background-color: transparent;
+  border: 1px solid #ccc;
+  padding: 20px 50px 5px 10px;
+  border-radius: 8px;
+  width: 100%;
+  color: var(--color-bg-light);
+  outline: none;
+  box-sizing: border-box;
+  font-size: 1rem;
+}
+/* Media Queries */
+@media screen and (max-width: 580px) {
+  .form-title {
+    font-size: 1.5rem;
+  }
+  .password-toggle-icon {
+    right: 10px;
+  }
+  .btn {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+  .logo {
+    max-width: 110px;
+  }
+  .input {
+    font-size: 14px;
+    padding: 16px 10px 5px 10px;
+  }
+}

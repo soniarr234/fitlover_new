@@ -1,0 +1,175 @@
+/*Auth.css*/
+/*___________________________________________________AUTH PAGE_____________________________________________*/
+.auth-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 100vh;
+    background-color: #0c0c0c;
+}
+/*_____________________________________________FORM AND IMAGE CONTAINER_______________________________________*/
+/*______________________________________________IMAGE_____________________________________________*/
+.auth-background {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+.auth-background img {
+    mask-image: linear-gradient(to right, black 70%, transparent);
+    -webkit-mask-image: linear-gradient(to right, black 70%, transparent);
+    width: 500px;
+    object-fit: cover;
+}
+/*______________________________________________FORM_____________________________________________*/
+.auth-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    width: 400px;
+    margin: auto;
+}
+.auth-form {
+  background: #191919;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  padding: 2rem 2.5rem;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  color: var(--color-bg-light);
+  font-size: 15px;
+}
+.auth-form .logo{
+    margin: 0px auto;
+    max-width: 150px;
+    height: auto;
+}
+.form-title {
+  font-size: 1.8rem;
+  font-weight: 400;
+  text-align: center;
+  margin: 1.5rem 0px;
+  color: var(--color-primary-light);
+}
+label {
+  position: relative;
+  display: block;
+  margin-bottom: 1rem;
+  background-color: transparent;
+}
+
+.input + span {
+  position: absolute;
+  top: 13px;
+  left: 10px;
+  pointer-events: none;
+  transition: 0.3s ease;
+}
+.input:focus + span,
+.input:not(:placeholder-shown) + span {
+  top: -8px;
+  border-radius: 81px;
+  color: var(--color-primary-light);
+  background: #191919;
+}
+.password-input-wrapper {
+  position: relative;
+}
+.password-input-wrapper .input {
+  width: 100%;
+}
+.password-input-wrapper.has-error {
+  padding-bottom: 0px;
+}
+
+.password-input-wrapper.has-error .password-toggle-icon {
+  top: calc(50% - 10px); /* ajusta el icono ligeramente hacia arriba */
+}
+
+.forgot-password{
+  text-align: center;
+  margin-top: 25px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.forgot-password:hover, .toggle-link:hover{
+  color: var(--color-primary-dark);
+}
+.signin{
+  margin-top: 25px;
+}
+.toggle-link{
+  cursor: pointer;
+  color: var(--color-primary-light);
+}
+.loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.6); /* o usa #000 con opacidad si prefieres */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(2px); /* efecto difuminado opcional */
+}
+/*____________________________________________________________________________________________________________*/
+/*___________________________________________________MADIA QUERYS_____________________________________________*/
+/*____________________________________________________________________________________________________________*/
+@media (max-width: 800px) {
+    .auth-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+    .auth-background {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+    .auth-background img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+    .auth-background::before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6); /* Oscurece la imagen de fondo */
+    }
+    .auth-container {
+        position: relative;
+        z-index: 2;
+        background: rgba(25, 25, 25, 0.9); /* Hace el fondo del formulario más opaco */
+        width: 70%;
+        max-width: 300px;
+        padding: 20px;
+        border-radius: 10px;
+    }
+    .auth-form {
+        padding: 1.5rem 1rem;
+        font-size: 14px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+  .auth-container{
+    margin: 0px 15px;
+    padding: 15px;
+  }
+  .input + span {
+    top: 10px;
+  }
+}

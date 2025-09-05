@@ -1,0 +1,25 @@
+.Routines-Page {
+  min-height: calc(100vh - 90px);
+  padding-top: 90px;
+  background: url('./images/background_pages.jpg') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+}
+.routines-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0px 20px 20px 20px;
+  box-sizing: border-box;
+}
+.Routines-Page h1 {
+  margin: 20px 0;
+  font-size: 2rem;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
