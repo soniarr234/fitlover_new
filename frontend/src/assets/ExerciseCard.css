@@ -40,6 +40,7 @@
   border-radius: 5px;
   transition: transform 0.2s ease;
   font-weight: 700;
+  margin-bottom: 10px;
 }
 .container-btns-exercise button:hover{
   transform: scale(1.05);
@@ -60,7 +61,7 @@
   width: 100%;
   box-sizing: border-box;
   font-weight: 700;
-  margin-top: 10px;
+  margin-bottom: 10px;
 }
 .exercise-card button:hover{
   transform: scale(1.05);
@@ -236,7 +237,9 @@
 .btn-notes:hover{
   transform: scale(1.05);
 }
-
+.new-series-inputs{
+  margin-bottom: 10px;
+}
 .new-series-inputs input{
   margin: 10px 0px;
   flex: 1;
@@ -275,13 +278,12 @@
 .series-list{
   margin-top: 10px;
 }
-
-.series-list p{
+.series-list div{
   display: flex;
+  gap: 70px;
   align-items: center;
-  justify-content: space-between;
 }
-.btn-delete-series{
+.series-list div button{
   background-color: #fad590;
   border: none;
   padding: 5px 7px;
@@ -289,10 +291,26 @@
   border-radius: 5px;
   cursor: pointer;
 }
-.container-series{
+.series-list div button:first-child{
+  background-color: #ffec10;
+}
+.series-list div button:nth-child(2) {
+  background-color: #fad590;
+}
+.series-list p{
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgb(30, 30, 30);
-  padding-bottom: 5px;
+}
+.series-list p input{
+  width: 80px;
+  display: flex;
+}
+.series-list p button{
+  border: none;
+  padding: 5px;
+  font-weight: 700;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-left: 5px;
 }

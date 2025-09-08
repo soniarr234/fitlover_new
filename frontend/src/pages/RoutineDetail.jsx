@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import ExerciseCard from '../components/ExerciseCard';
 import '../assets/RoutineDetail.css';
@@ -12,6 +12,8 @@ const RoutineDetail = () => {
     const [routineName, setRoutineName] = useState('');
     const [error, setError] = useState('');
     const token = localStorage.getItem('token');
+
+    const navigate = useNavigate();
 
     useEffect(() => {
         const fetchRoutine = async () => {
@@ -208,6 +210,8 @@ const RoutineDetail = () => {
                     ))}
                 </div>
             )}
+            <button className="btn-go-exercises" onClick={() => navigate('/exercises')}>Añadir ejercicio</button>
+
         </div>
     );
 };

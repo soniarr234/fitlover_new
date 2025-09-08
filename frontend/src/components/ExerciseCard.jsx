@@ -16,6 +16,8 @@ const ExerciseCard = ({ ejercicio, onDelete, onUpdate, hideControls, editOnlyNot
 
     const [showAddSeriesInputs, setShowAddSeriesInputs] = useState(false);
     const [newSeries, setNewSeries] = useState({ reps: '', peso: '' });
+    const [editingSeriesIndex, setEditingSeriesIndex] = useState(null);
+    const [editedSeries, setEditedSeries] = useState({ reps: '', peso: '' });
 
     const isCardio = ejercicio.musculos?.includes('Cardio');
 
@@ -117,6 +119,47 @@ const ExerciseCard = ({ ejercicio, onDelete, onUpdate, hideControls, editOnlyNot
             setShowAddSeriesInputs(false);
         }
     };
+    const handleEditSeriesClick = (index, serie) => {
+        setEditingSeriesIndex(index);
+        setEditedSeries({ reps: serie.repeticiones, peso: serie.peso });
+    };
+    const handleSaveEditedSeries = async (index) => {
+        if (!editedSeries.reps) return alert("Faltan repeticiones");
+
+        const dia = "Lunes"; // o tu lógica de selección de día
+        try {
+            const res = await fetch(
+                `${API_URL}/routines/${ejercicio.rutina_id}/ejercicios/${ejercicio.id}/series/${ejercicio.series[index].serie_num}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${localStorage.getItem("token")}`
+                    },
+                    body: JSON.stringify({
+                        dia,
+                        repeticiones: Number(editedSeries.reps),
+                        peso: Number(editedSeries.peso)
+                    }),
+                }
+            );
+            if (!res.ok) {
+                const error = await res.json();
+                throw new Error(error.message || "Error al actualizar serie");
+            }
+            const data = await res.json();
+            onUpdateSeries && onUpdateSeries(ejercicio.id, data.series);
+            setEditingSeriesIndex(null);
+        } catch (err) {
+            console.error(err);
+            alert(err.message);
+        }
+    };
+
+    const formatPeso = (peso) => {
+        if (peso === null || peso === undefined) return '';
+        return Number(peso) % 1 === 0 ? Number(peso) : Number(peso);
+    };
 
     return (
         <div className="exercise-card">
@@ -137,6 +180,95 @@ const ExerciseCard = ({ ejercicio, onDelete, onUpdate, hideControls, editOnlyNot
                 <div className='notes'>
                     <strong>Notas:</strong>
                     <ul>{ejercicio.anotaciones.map((n, i) => <li key={i}>{n}</li>)}</ul>
+                </div>
+            )}
+            {/* Mostrar series existentes */}
+            {ejercicio.series?.length > 0 && (
+                <div className="series-list">
+                    <strong>Series:</strong>
+                    {ejercicio.series.map((s, i) => (
+                        <p key={i}>
+                            {editingSeriesIndex === i ? (
+                                <>
+                                    <input
+                                        type="number"
+                                        value={editedSeries.reps}
+                                        onChange={e => setEditedSeries(prev => ({ ...prev, reps: e.target.value }))}
+                                        placeholder="Reps"
+                                    />
+                                    <input
+                                        type={isCardio ? "text" : "number"}
+                                        value={editedSeries.peso}
+                                        onChange={e => setEditedSeries(prev => ({ ...prev, peso: e.target.value }))}
+                                        placeholder={isCardio ? "Tiempo (min)" : "Peso (kg)"}
+                                    />
+                                    <button onClick={() => handleSaveEditedSeries(i)}>Guardar</button>
+                                    <button onClick={() => setEditingSeriesIndex(null)}>Cancelar</button>
+                                </>
+                            ) : (
+                                <>
+                                    {s.repeticiones} reps / {formatPeso(s.peso)} kg
+                                    {isRoutineDetail && (
+                                        <div>
+                                            <button onClick={() => handleEditSeriesClick(i, s)}><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5"><path d="M19.09 14.441v4.44a2.37 2.37 0 0 1-2.369 2.369H5.12a2.37 2.37 0 0 1-2.369-2.383V7.279a2.356 2.356 0 0 1 2.37-2.37H9.56" /><path d="M6.835 15.803v-2.165c.002-.357.144-.7.395-.953l9.532-9.532a1.36 1.36 0 0 1 1.934 0l2.151 2.151a1.36 1.36 0 0 1 0 1.934l-9.532 9.532a1.36 1.36 0 0 1-.953.395H8.197a1.36 1.36 0 0 1-1.362-1.362M19.09 8.995l-4.085-4.086" /></g></svg></button>
+                                            <button
+                                                onClick={async () => {
+                                                    const dia = "Lunes";
+                                                    try {
+                                                        const res = await fetch(
+                                                            `${API_URL}/routines/${ejercicio.rutina_id}/ejercicios/${ejercicio.id}/series/${s.serie_num}?dia=${dia}`,
+                                                            { method: "DELETE", headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } }
+                                                        );
+                                                        if (!res.ok) {
+                                                            const errorData = await res.json();
+                                                            throw new Error(errorData.message || "Error al eliminar serie");
+                                                        }
+                                                        onRemoveSeries && onRemoveSeries(ejercicio.id, i);
+                                                    } catch (err) {
+                                                        console.error(err);
+                                                        alert(err.message);
+                                                    }
+                                                }}
+                                            >
+                                                X
+                                            </button>
+                                        </div>
+                                    )}
+                                </>
+                            )}
+                        </p>
+                    ))}
+                </div>
+            )}
+            {/* Botón Añadir Serie solo en RoutineDetail */}
+            {isRoutineDetail && (
+                <div className="add-series-section">
+                    {!showAddSeriesInputs && (
+                        <button className='btn-add-routine' onClick={() => setShowAddSeriesInputs(true)}>Añadir serie</button>
+                    )}
+
+                    {showAddSeriesInputs && (
+                        <div className="new-series-inputs">
+                            <div>
+                                <input
+                                    type="number"
+                                    placeholder="Repeticiones"
+                                    value={newSeries.reps}
+                                    onChange={e => setNewSeries(prev => ({ ...prev, reps: e.target.value }))}
+                                />
+                                <input
+                                    type={isCardio ? "text" : "number"}
+                                    placeholder={isCardio ? "Tiempo (min)" : "Peso (kg)"}
+                                    value={newSeries.peso}
+                                    onChange={e => setNewSeries(prev => ({ ...prev, peso: e.target.value }))}
+                                />
+                            </div>
+                            <div>
+                                <button onClick={handleAddSeries}>Guardar serie</button>
+                                <button onClick={() => setShowAddSeriesInputs(false)}>Cancelar</button>
+                            </div>
+                        </div>
+                    )}
                 </div>
             )}
             {(!hideControls || editOnlyNotes) && (
@@ -327,77 +459,6 @@ const ExerciseCard = ({ ejercicio, onDelete, onUpdate, hideControls, editOnlyNot
                             <button onClick={() => setShowEditPopup(false)}>Cancelar</button>
                         </div>
                     </div>
-                </div>
-            )}
-            {/* Mostrar series existentes */}
-            {ejercicio.series?.length > 0 && (
-                <div className="series-list">
-                    {ejercicio.series.map((s, i) => (
-                        <p key={i}>
-                            {s.repeticiones} reps / {s.peso} kg
-                            {isRoutineDetail && (
-                                <button
-                                    className="btn-delete-series"
-                                    onClick={async () => {
-                                        const dia = "Lunes"; // o dinámico si implementas selección de día
-                                        try {
-                                            const res = await fetch(
-                                                `${API_URL}/routines/${ejercicio.rutina_id}/ejercicios/${ejercicio.id}/series/${s.serie_num}?dia=${dia}`,
-                                                {
-                                                    method: "DELETE",
-                                                    headers: {
-                                                        Authorization: `Bearer ${localStorage.getItem("token")}`,
-                                                    },
-                                                }
-                                            );
-                                            if (!res.ok) {
-                                                const errorData = await res.json();
-                                                throw new Error(errorData.message || "Error al eliminar serie");
-                                            }
-                                            // actualizar estado local
-                                            onRemoveSeries && onRemoveSeries(ejercicio.id, i);
-                                        } catch (err) {
-                                            console.error(err);
-                                            alert(err.message);
-                                        }
-                                    }}
-                                >
-                                    X
-                                </button>
-                            )}
-                        </p>
-                    ))}
-                </div>
-            )}
-            {/* Botón Añadir Serie solo en RoutineDetail */}
-            {isRoutineDetail && (
-                <div className="add-series-section">
-                    {!showAddSeriesInputs && (
-                        <button className='btn-add-routine' onClick={() => setShowAddSeriesInputs(true)}>Añadir serie</button>
-                    )}
-
-                    {showAddSeriesInputs && (
-                        <div className="new-series-inputs">
-                            <div>
-                                <input
-                                    type="number"
-                                    placeholder="Repeticiones"
-                                    value={newSeries.reps}
-                                    onChange={e => setNewSeries(prev => ({ ...prev, reps: e.target.value }))}
-                                />
-                                <input
-                                    type={isCardio ? "text" : "number"}
-                                    placeholder={isCardio ? "Tiempo (min)" : "Peso (kg)"}
-                                    value={newSeries.peso}
-                                    onChange={e => setNewSeries(prev => ({ ...prev, peso: e.target.value }))}
-                                />
-                            </div>
-                            <div>
-                                <button onClick={handleAddSeries}>Guardar serie</button>
-                                <button onClick={() => setShowAddSeriesInputs(false)}>Cancelar</button>
-                            </div>
-                        </div>
-                    )}
                 </div>
             )}
             {/* Popup borrar */}
