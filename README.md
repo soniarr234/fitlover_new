@@ -88,7 +88,8 @@ The application was developed with a strong focus on:
 ### Deployment
 
 - Netlify (Frontend)
-- Clever Cloud (Backend & Database)
+- Render (Backend)
+- Clever Cloud (Database)
 
 ### Development Tools
 
@@ -126,9 +127,7 @@ Database → Clever Cloud
 
 ### Home Page
 
-assets/images/home1.png
-
-assets/images/home2.png
+<img width="949" alt="Login" src="https://github.com/soniarr234/fitlover_new/blob/main/frontend/src/assets/images/home-escritorio_npw7kq.png">
 
 ### Login
 
@@ -138,23 +137,19 @@ assets/images/login.png
 
 assets/images/register.png
 
-### Exercise Library
+### Exercise Page
 
-!Exercise Library
+<img width="949" alt="Login" src="https://github.com/soniarr234/fitlover_new/blob/main/frontend/src/assets/images/ejercicios-page-escritorio1_akyahe.png">
 
-assets/images/exercises2.png
+<img width="949" alt="Login" src="https://github.com/soniarr234/fitlover_new/blob/main/frontend/src/assets/images/ejercicios-page-escritorio2_epfdfb.png">
 
-### Weekly Routine Planner
+### Routine Page
 
-assets/images/routine-planner.png
+<img width="949" alt="Login" src="https://github.com/soniarr234/fitlover_new/blob/main/frontend/src/assets/images/rutinas-page-escritorio1_n0nowl.png">
 
-### Routine Management
+### Routine Details
 
-assets/images/routine-detail.png
-
-### Exercise Details
-
-assets/images/exercise-detail.png
+<img width="949" alt="Login" src="https://github.com/soniarr234/fitlover_new/blob/main/frontend/src/assets/images/dia-page-escritorio3_oiqfuz.png">
 
 ---
 
@@ -173,6 +168,30 @@ Key responsive elements include:
 - Flexible workout cards
 - Optimized content presentation
 - Mobile-friendly workout management
+
+### Home Page
+
+<img width="249" alt="Login" src="https://github.com/soniarr234/fitlover_new/blob/main/frontend/src/assets/images/home-responsive_zjxgdr.png">
+
+### Login
+
+assets/images/login.png
+
+### Register
+
+assets/images/register.png
+
+### Exercise Page
+
+<img width="249" alt="Login" src="https://github.com/soniarr234/fitlover_new/blob/main/frontend/src/assets/images/ejercicios-page-responsive2_qrhe6u.png">
+
+### Routine Page
+
+<img width="249" alt="Login" src="https://github.com/soniarr234/fitlover_new/blob/main/frontend/src/assets/images/rutinas-page-responsive2_ebo8dc.png">
+
+### Routine Details
+
+<img width="249" alt="Login" src="https://github.com/soniarr234/fitlover_new/blob/main/frontend/src/assets/images/dia-page-responsive2_bhexms.png">
 
 ---
 
